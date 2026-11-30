@@ -1,23 +1,23 @@
 # ilo-server
 
-Accounts, end-to-end encrypted sync, and a relay between devices for [ilo](https://github.com/MartinPTielemans/browser), the open-source browser. ilo will use the hosted copy by default, and Settings › Account will take the address of your own.
+Accounts, end-to-end encrypted sync, and a relay between devices for [woven](https://github.com/MartinPTielemans/browser), the open-source browser. woven will use the hosted copy by default, and Settings › Account will take the address of your own.
 
-- **Accounts.** Sign in with a code sent by email, then with a passkey. The server is an OpenID Connect provider, so ilo signs in through a page in a tab.
-- **Sync.** `/command/` speaks Chromium's own sync protocol, so ilo's unmodified sync engine syncs bookmarks, passwords, history, tabs, extensions and settings here. ilo encrypts them with a passphrase the server never sees; the server stores ciphertext.
+- **Accounts.** Sign in with a code sent by email, then with a passkey. The server is an OpenID Connect provider, so woven signs in through a page in a tab.
+- **Sync.** `/command/` speaks Chromium's own sync protocol, so woven's unmodified sync engine syncs bookmarks, passwords, history, tabs, extensions and settings here. woven encrypts them with a passphrase the server never sees; the server stores ciphertext.
 - **Relay.** Each device keeps one WebSocket. When one device commits, the others hear within a second instead of polling, and devices pass each other encrypted messages. A new device gets the passphrase from another through it, once the user sees the same match code on both.
 
 One binary, configured by environment variables, on SQLite or Postgres.
 
 ## What the server can see
 
-ilo turns on a custom passphrase before it first syncs, so Chromium encrypts each item's contents with a key made from it, which never leaves the devices. Under a passphrase, Chromium doesn't sync history, journeys, history deletions, user events or addresses at all. What any server, this one included, still sees:
+woven turns on a custom passphrase before it first syncs, so Chromium encrypts each item's contents with a key made from it, which never leaves the devices. Under a passphrase, Chromium doesn't sync history, journeys, history deletions, user events or addresses at all. What any server, this one included, still sees:
 
 - **The account:** its email address, and when it was made.
 - **Devices:** the name each sends at sign-in, and when it signed in and was last seen. Chromium also keeps its device records unencrypted: each device's name, operating system and form factor, browser version, and when it was last active.
 - **A few settings:** Chromium's priority preferences, a small set it keeps unencrypted.
 - **Everything else, in outline:** which data types an account syncs, how many items each has, their sizes, when they're created and changed, and how bookmarks nest and are ordered. Not their names, addresses or contents.
 - **The relay:** which of an account's devices message each other, when, and how large the messages are. Not what they say. Adding a device also shows the name and operating system it gives, and keys and a sealed passphrase that the server can't open.
-- **The daily usage count:** how many copies of ilo sent their count each UTC day, by version, channel, operating system and its major version, and chip, and how many of those were a copy's first run or its first count that week or month. A count has no ID, and the server keeps the numbers only: never the address a count came from, its user agent or the time of day.
+- **The daily usage count:** how many copies of woven sent their count each UTC day, by version, channel, operating system and its major version, and chip, and how many of those were a copy's first run or its first count that week or month. A count has no ID, and the server keeps the numbers only: never the address a count came from, its user agent or the time of day.
 - **The network:** like any web server, the addresses requests come from and when. This server doesn't log them, but a proxy in front of it may.
 - **Its log:** a line naming a device by the first characters of its id when the server refuses items of its commit (with each item's data type and the reason), throttles it (with the wait) or tells it its sync data was cleared, so a device stuck in sync trouble can be told why. Never an address, an email or an item's contents.
 
@@ -35,7 +35,7 @@ You need a domain with HTTPS in front of the server, which passkeys require, and
 2. `cp .env.example .env`. Set `POSTGRES_PASSWORD` to a long random string, `PUBLIC_URL` to your address, such as `https://sync.example.org`, and `SMTP_URL` and `MAIL_FROM` to your mail account, or `MAIL_API=cloudflare` and its two settings in place of `SMTP_URL`.
 3. `docker compose up -d`
 4. Point your HTTPS proxy at port 8080, and check that `https://sync.example.org/health` says `ok`.
-5. In ilo, set the account server to your address, and sign in.
+5. In woven, set the account server to your address, and sign in.
 
 **With one container** (SQLite in a volume):
 
@@ -44,7 +44,7 @@ docker build -t ilo-server .
 docker run -d --name ilo-server -p 8080:8080 -v ilo-data:/data \
   -e PUBLIC_URL=https://sync.example.org \
   -e SMTP_URL=smtps://user:password@smtp.example.org:465 \
-  -e MAIL_FROM='ilo <sync@example.org>' \
+  -e MAIL_FROM='woven <sync@example.org>' \
   ilo-server
 ```
 
@@ -94,7 +94,7 @@ Then check that `/health` says `ok`.
 | `SMTP_URL` | | Where codes are mailed from, as `smtps://user:password@host:465` or `smtp://user:password@host:587?tls=required`. This or `MAIL_API` is required unless `DEV_MODE`, and not both. |
 | `MAIL_API` | | `cloudflare` sends codes through [Cloudflare Email Service's send API](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/) over HTTPS instead of SMTP, for hosts that block outbound SMTP. |
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | | With `MAIL_API=cloudflare`: the account that sends, and an API token with Email Sending: Edit. |
-| `MAIL_FROM` | | The codes' sender, such as `ilo <sync@example.org>`, on a domain the mail account or Email Service sends for. Required with either. |
+| `MAIL_FROM` | | The codes' sender, such as `woven <sync@example.org>`, on a domain the mail account or Email Service sends for. Required with either. |
 | `DEV_MODE` | off | `1` logs sign-in codes instead of mailing them and allows plain http. Never for real users. |
 | `CLIENT_IP_HEADER` | `X-Real-IP` on Railway, else none | The header the proxy in front puts the client's address in, which the code limits count by; none counts the connection's address. |
 | `CODES_PER_CLIENT_PER_HOUR` | `10` | Sign-in codes mailed in an hour to sign-ins from one client (an IPv6 client by its /64), across every address it asks for. Each address also gets at most 5 an hour. |
@@ -122,7 +122,7 @@ Then check that `/health` says `ok`.
 | `GET /relay` | The device's WebSocket, which also carries pairing. Bearer access token. |
 | `GET /api/devices`, `DELETE /api/devices/{id}`, `DELETE /api/account` | The account's devices, removing one, and deleting the account with all its data. |
 | `GET /api/identities`, `DELETE /api/identities/google` | The account's linked Google sign-in, and removing it. The mailed code still signs in, and Google links again only with it. |
-| `POST /v1/daily` | ilo's daily usage count, a JSON body of version, channel, OS, OS major, chip and flags, answered 204. It adds one to that day's row for those fields and keeps nothing else. `ilo-server counts` prints daily, weekly and monthly users and new installs. |
+| `POST /v1/daily` | woven's daily usage count, a JSON body of version, channel, OS, OS major, chip and flags, answered 204. It adds one to that day's row for those fields and keeps nothing else. `ilo-server counts` prints daily, weekly and monthly users and new installs. |
 | `GET /counts` | Those numbers as a page, with a chart of the last 14 days' users, behind HTTP Basic auth as user `ilo` with `COUNTS_PASSWORD`, so no secret goes in a URL a proxy's log records. Without the variable it answers 404. Never cached or indexed. |
 | `GET /health` | `ok` while the database answers. |
 

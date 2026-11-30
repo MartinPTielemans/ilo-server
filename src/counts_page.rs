@@ -27,7 +27,7 @@ pub async fn page(State(state): State<Shared>, headers: HeaderMap) -> Response {
         let mut response = private(StatusCode::UNAUTHORIZED.into_response());
         response.headers_mut().insert(
             header::WWW_AUTHENTICATE,
-            HeaderValue::from_static("Basic realm=\"ilo counts\", charset=\"UTF-8\""),
+            HeaderValue::from_static("Basic realm=\"woven counts\", charset=\"UTF-8\""),
         );
         return response;
     }
@@ -103,7 +103,7 @@ pub fn html(numbers: &Numbers) -> axum::response::Html<String> {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ilo counts</title>
+<title>woven counts</title>
 <style>
 :root {{
   color-scheme: light dark;
@@ -144,8 +144,8 @@ details tr:last-child > * {{ border-bottom: 0; }}
 </head>
 <body>
 <main>
-<h1>ilo counts</h1>
-<p>Copies of ilo that sent their daily count, by UTC day. The current week and month are still filling.</p>
+<h1>woven counts</h1>
+<p>Copies of woven that sent their daily count, by UTC day. The current week and month are still filling.</p>
 <dl class="totals">
 <div><dt>Today</dt><dd>{today}</dd></div>
 <div><dt>This week</dt><dd>{week}</dd></div>

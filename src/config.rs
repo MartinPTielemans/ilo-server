@@ -284,7 +284,7 @@ mod tests {
 
     const PRODUCTION: [(&str, &str); 2] = [
         ("PUBLIC_URL", "https://sync.example.org"),
-        ("MAIL_FROM", "ilo <sync@example.org>"),
+        ("MAIL_FROM", "woven <sync@example.org>"),
     ];
 
     fn production(vars: &[(&str, &str)]) -> anyhow::Result<Config> {
@@ -418,7 +418,7 @@ mod tests {
         let error = config(&[
             ("PUBLIC_URL", "http://sync.example.org"),
             ("SMTP_URL", "smtps://mail.example.org"),
-            ("MAIL_FROM", "ilo <sync@example.org>"),
+            ("MAIL_FROM", "woven <sync@example.org>"),
         ])
         .unwrap_err();
         assert!(error.to_string().contains("https"));

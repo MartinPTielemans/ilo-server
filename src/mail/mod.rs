@@ -136,9 +136,9 @@ impl Mailer {
     pub async fn send_code(&self, to: &str, code: &str, host: &str) -> anyhow::Result<()> {
         self.send(
             to,
-            format!("{code} is your ilo sign-in code"),
+            format!("{code} is your woven sign-in code"),
             format!(
-                "Your ilo sign-in code is {code}.\n\n\
+                "Your woven sign-in code is {code}.\n\n\
                  It works for 10 minutes. If you didn't try to sign in, \
                  you can ignore this mail.\n"
             ),
@@ -157,10 +157,10 @@ impl Mailer {
             .collect();
         self.send(
             to,
-            "A new device signed in to your ilo account".into(),
+            "A new device signed in to your woven account".into(),
             format!(
-                "A device named \"{device}\" just signed in to your ilo account.\n\n\
-                 If it wasn't you, remove the device in ilo under Settings, Account, \
+                "A device named \"{device}\" just signed in to your woven account.\n\n\
+                 If it wasn't you, remove the device in woven under Settings, Account, \
                  and don't approve a request to add a device that you didn't start. \
                  Whoever signed in got a code mailed to this address, so check who \
                  else can read your email.\n"
@@ -337,7 +337,7 @@ mod tests {
     }
 
     fn mailer(api: &str) -> Mailer {
-        let from = "ilo <sign-in@example.org>".parse().unwrap();
+        let from = "woven <sign-in@example.org>".parse().unwrap();
         Mailer::cloudflare(api, "account-id", "secret-token", from).unwrap()
     }
 
@@ -361,14 +361,14 @@ mod tests {
         assert_eq!(body["to"], "someone@example.org");
         assert_eq!(
             body["from"],
-            json!({ "address": "sign-in@example.org", "name": "ilo" })
+            json!({ "address": "sign-in@example.org", "name": "woven" })
         );
-        assert_eq!(body["subject"], "123456 is your ilo sign-in code");
+        assert_eq!(body["subject"], "123456 is your woven sign-in code");
         assert!(
             body["text"]
                 .as_str()
                 .unwrap()
-                .contains("Your ilo sign-in code is 123456.")
+                .contains("Your woven sign-in code is 123456.")
         );
         assert!(body["html"].as_str().unwrap().contains(">123456<"));
         let attachments = body["attachments"].as_array().unwrap();
@@ -390,7 +390,7 @@ mod tests {
         // One string, so a copy gives the digits alone.
         assert!(page.contains(">012345<"));
         assert!(page.contains("sync<span>.</span>example<span>.</span>org"));
-        assert!(page.contains(r#"src="cid:wordmark""#) && page.contains(r#"alt="ilo""#));
+        assert!(page.contains(r#"src="cid:wordmark""#) && page.contains(r#"alt="woven""#));
         for absent in ["{code}", "{host}", "<a ", "href", "http", "@import", "url("] {
             assert!(!page.contains(absent), "the page has {absent}");
         }
@@ -398,7 +398,7 @@ mod tests {
 
     #[test]
     fn smtp_sends_text_or_the_page_with_its_images() {
-        let from = "ilo <sign-in@example.org>".parse().unwrap();
+        let from = "woven <sign-in@example.org>".parse().unwrap();
         let page = code_page("123456", "sync.example.org");
         let mail = message(
             &from,

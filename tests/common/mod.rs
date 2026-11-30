@@ -174,7 +174,7 @@ impl Server {
         mail.iter()
             .rev()
             .filter(|mail| mail.to == email)
-            .find_map(|mail| mail.subject.strip_suffix(" is your ilo sign-in code"))
+            .find_map(|mail| mail.subject.strip_suffix(" is your woven sign-in code"))
             .expect("no code was mailed")
             .to_owned()
     }
