@@ -594,9 +594,9 @@ pub async fn code(
             .await?;
             return refused(match (live.is_some(), can_resend) {
                 (true, true) => "Too many tries. Send a new code.",
-                (true, false) => "Too many tries. Start again from ilo.",
+                (true, false) => "Too many tries. Start again from woven.",
                 (false, true) => "That code has expired. Send a new one.",
-                (false, false) => "That code has expired. Start again from ilo.",
+                (false, false) => "That code has expired. Start again from woven.",
             })
             .await;
         };
@@ -611,7 +611,7 @@ pub async fn code(
             .execute(&state.db)
             .await?;
         if used.rows_affected() == 0 {
-            return refused("That code has already been used. Start again from ilo.").await;
+            return refused("That code has already been used. Start again from woven.").await;
         }
         let account = super::find_or_create(&state.db, &email).await?;
         // The code proves the mailbox, so the Google account that asked for it can sign in to

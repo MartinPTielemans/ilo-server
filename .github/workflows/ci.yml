@@ -86,7 +86,7 @@ jobs:
             --data-urlencode "code_challenge=$challenge" --data-urlencode code_challenge_method=S256
           curl -fsS -b "$jar" -c "$jar" --data-urlencode "email=$email" "$url/authorize/email" |
             grep -q 'Check your email'
-          code=$(docker compose logs server | grep -o '[0-9]\{6\} is your ilo sign-in code' | tail -1 | cut -c1-6)
+          code=$(docker compose logs server | grep -o '[0-9]\{6\} is your woven sign-in code' | tail -1 | cut -c1-6)
           [ -n "$code" ] || { docker compose logs server; echo "::error::no sign-in code in the log"; exit 1; }
           # A first sign-in offers a passkey, which "Not now" passes.
           status=$(curl -sS -b "$jar" -c "$jar" -o "$RUNNER_TEMP/page" -w '%{http_code}' --data "code=$code" "$url/authorize/code")

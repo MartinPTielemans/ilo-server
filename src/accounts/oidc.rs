@@ -142,7 +142,7 @@ async fn exchange_code(state: &Shared, request: TokenRequest) -> anyhow::Result<
     let name: String = request
         .device_name
         .as_deref()
-        .unwrap_or("ilo")
+        .unwrap_or("woven")
         .trim()
         .chars()
         .take(100)
@@ -152,7 +152,7 @@ async fn exchange_code(state: &Shared, request: TokenRequest) -> anyhow::Result<
         account_id: found.account_id,
     };
     let name = if name.is_empty() {
-        "ilo".to_owned()
+        "woven".to_owned()
     } else {
         name
     };

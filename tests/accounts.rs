@@ -123,7 +123,7 @@ async fn a_send_api_that_fails_gets_the_page_an_smtp_failure_does() {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let api_url = format!("http://{}", listener.local_addr().unwrap());
     tokio::spawn(async move { axum::serve(listener, api).await.unwrap() });
-    let from = "ilo <sign-in@example.org>".parse().unwrap();
+    let from = "woven <sign-in@example.org>".parse().unwrap();
     let mailer = ilo_server::mail::Mailer::cloudflare(&api_url, "account", "token", from).unwrap();
     let server = start_with(mailer).await;
     let browser = browser();
@@ -962,7 +962,7 @@ async fn account_of(server: &Server, email: &str) -> Option<String> {
 fn codes_to(server: &Server, email: &str) -> usize {
     let mail = server.mail.lock().unwrap();
     mail.iter()
-        .filter(|mail| mail.to == email && mail.subject.ends_with("is your ilo sign-in code"))
+        .filter(|mail| mail.to == email && mail.subject.ends_with("is your woven sign-in code"))
         .count()
 }
 
@@ -1181,7 +1181,7 @@ async fn a_google_sign_in_that_fails_links_nothing() {
         assert_eq!(page.status(), 200);
         let page = page.text().await.unwrap();
         assert!(
-            page.contains("Sign in to ilo"),
+            page.contains("Sign in to woven"),
             "back to the first page: {page}"
         );
         assert_eq!(linked_account(&server, person).await, None);
@@ -1263,7 +1263,7 @@ async fn a_server_says_whether_it_has_a_google_road() {
         assert_eq!(page.status(), 200, "{why}: provider is ignored");
         let page = page.text().await.unwrap();
         assert!(
-            page.contains("Sign in to ilo") && !page.contains("Google"),
+            page.contains("Sign in to woven") && !page.contains("Google"),
             "{why}: {page}"
         );
         let page = browser

@@ -59,7 +59,7 @@ pub async fn state(config: Config, mailer: Mailer, domains: Domains) -> anyhow::
         .context("PUBLIC_URL has no host")?;
     let webauthn = WebauthnBuilder::new(rp_id, &config.public_url)
         .context("PUBLIC_URL can't be a passkey origin")?
-        .rp_name("ilo")
+        .rp_name("woven")
         .build()?;
     let signer = jwt::Signer::load_or_create(&db).await?;
     let http = reqwest::Client::builder()
