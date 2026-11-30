@@ -11,30 +11,51 @@
 :root { color-scheme: light dark; supported-color-schemes: light dark; }
 a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
 @media (prefers-color-scheme: dark) {
-  body, .page { background: #16140F !important; }
-  .ink { color: #F3F0E8 !important; }
-  .quiet { color: #9B9891 !important; }
+  body, .page { background: #161618 !important; }
+  .card { background: #222226 !important; border-color: #35353A !important; }
+  .plate { background: #1B1B1F !important; border-color: #2F2F35 !important; }
+  .ink { color: #F2F2F3 !important; }
+  .quiet { color: #9A9A9E !important; }
+  .muted { color: #8A8A90 !important; }
   .mark-light { display: none !important; }
   .mark-dark { display: block !important; }
 }
+[data-ogsc] body, [data-ogsc] .page { background: #161618 !important; }
+[data-ogsc] .card { background: #222226 !important; border-color: #35353A !important; }
+[data-ogsc] .plate { background: #1B1B1F !important; border-color: #2F2F35 !important; }
+[data-ogsc] .ink { color: #F2F2F3 !important; }
+[data-ogsc] .quiet { color: #9A9A9E !important; }
+[data-ogsc] .muted { color: #8A8A90 !important; }
 [data-ogsc] .mark-light { display: none !important; }
 [data-ogsc] .mark-dark { display: block !important; }
 </style>
 <!--[if mso]><style>td { font-family: 'Segoe UI', sans-serif !important; }</style><![endif]-->
 </head>
-<body class="page" style="margin:0;padding:0;background:#F3F0E8;">
-<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3F0E8;">
-<tr><td align="center" style="padding:48px 24px;">
-<!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',sans-serif;">
-<tr><td style="padding:0 0 40px;">
-<img class="mark-light" src="cid:wordmark" width="40" height="28" alt="woven" style="display:block;border:0;outline:none;color:#16140F;font:600 22px/28px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',sans-serif;">
-<!--[if !mso]><!--><img class="mark-dark" src="cid:wordmark-dark" width="40" height="28" alt="woven" style="display:none;mso-hide:all;border:0;outline:none;color:#F3F0E8;font:600 22px/28px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',sans-serif;"><!--<![endif]-->
+<body class="page" style="margin:0;padding:0;background:#F2F2F3;">
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F2F2F3;">
+<tr><td align="center" style="padding:40px 20px 44px;">
+<!--[if mso]><table role="presentation" width="460" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:460px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',sans-serif;">
+<tr><td>
+<table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFFFFF;border:1px solid #E4E4E7;border-radius:20px;">
+<tr><td style="padding:32px 32px 30px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:0 0 30px;">
+<img class="mark-light" src="cid:wordmark" width="96" height="28" alt="woven" style="display:block;border:0;outline:none;color:#161618;font:600 22px/28px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',sans-serif;">
+<!--[if !mso]><!--><img class="mark-dark" src="cid:wordmark-dark" width="96" height="28" alt="woven" style="display:none;mso-hide:all;border:0;outline:none;color:#F2F2F3;font:600 22px/28px -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',sans-serif;"><!--<![endif]-->
 </td></tr>
-<tr><td class="ink" style="padding:0 0 8px;font-size:15px;line-height:22px;font-weight:500;color:#16140F;">Your sign-in code</td></tr>
-<tr><td class="ink" style="padding:0 0 28px;font-size:40px;line-height:48px;font-weight:600;letter-spacing:0.12em;font-variant-numeric:tabular-nums;font-feature-settings:'tnum';color:#16140F;">{code}</td></tr>
-<tr><td class="quiet" style="padding:0;font-size:14px;line-height:21px;color:#6E6C66;">It works for 10 minutes. If you didn't try to sign in, you can ignore this mail.</td></tr>
-<tr><td class="quiet" style="padding:56px 0 0;font-size:12px;line-height:18px;color:#6E6C66;">woven &middot; a good tool.<br>{host}</td></tr>
+<tr><td class="quiet" style="padding:0 0 10px;font-size:14px;line-height:20px;font-weight:500;color:#5D5D61;">Your sign-in code</td></tr>
+<tr><td style="padding:0 0 20px;">
+<table role="presentation" class="plate" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F2F2F3;border:1px solid #E5E5E8;border-radius:12px;">
+<tr><td class="ink" style="padding:18px 20px;font-size:34px;line-height:42px;font-weight:600;letter-spacing:0.14em;font-variant-numeric:tabular-nums;font-feature-settings:'tnum';color:#161618;">{code}</td></tr>
+</table>
+</td></tr>
+<tr><td class="quiet" style="padding:0;font-size:14px;line-height:21px;color:#5D5D61;">It works for 10 minutes. If you didn't try to sign in, you can ignore this mail.</td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr>
+<tr><td class="muted" style="padding:18px 20px 0;font-size:12px;line-height:18px;color:#6E6E73;">woven &middot; a browser you get to keep.<br>{host}</td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
