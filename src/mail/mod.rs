@@ -21,13 +21,14 @@ use crate::config::{Config, Transport};
 /// Where Cloudflare's API is.
 pub const CLOUDFLARE_API: &str = "https://api.cloudflare.com/client/v4";
 
-/// What an HTML mail shows by `cid:` URL, inline, since Gmail and Outlook show no SVG: the
-/// wordmark (accounts/pages.rs) at twice its 40×28 size, Ink and Paper, drawn by headless Chromium.
+/// What an HTML mail shows by `cid:` URL, inline, since Gmail and Outlook show no SVG: woven's
+/// knot and wordmark lockup at twice its 96×28 size, Ink (#161618) and Paper (#F2F2F3), drawn by
+/// headless Chromium.
 const IMAGES: [(&str, &str, &[u8]); 2] = [
-    ("wordmark", "ilo.png", include_bytes!("wordmark.png")),
+    ("wordmark", "woven.png", include_bytes!("wordmark.png")),
     (
         "wordmark-dark",
-        "ilo-dark.png",
+        "woven-dark.png",
         include_bytes!("wordmark-dark.png"),
     ),
 ];
