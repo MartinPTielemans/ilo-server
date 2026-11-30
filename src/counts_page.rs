@@ -27,7 +27,7 @@ pub async fn page(State(state): State<Shared>, headers: HeaderMap) -> Response {
         let mut response = private(StatusCode::UNAUTHORIZED.into_response());
         response.headers_mut().insert(
             header::WWW_AUTHENTICATE,
-            HeaderValue::from_static("Basic realm=\"ilo counts\", charset=\"UTF-8\""),
+            HeaderValue::from_static("Basic realm=\"woven counts\", charset=\"UTF-8\""),
         );
         return response;
     }

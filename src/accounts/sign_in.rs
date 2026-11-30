@@ -399,7 +399,7 @@ async fn send_code(
             sign_in,
             email,
             None,
-            Some("We can't send another code. If it hasn't arrived, start again from ilo."),
+            Some("We can't send another code. If it hasn't arrived, start again from woven."),
         )
         .await;
     };
