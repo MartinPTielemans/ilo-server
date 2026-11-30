@@ -104,8 +104,8 @@ button, .button {
   border-radius: 8px;
   cursor: pointer;
 }
-button:hover, .button:hover { opacity: 0.88; }
-button:active, .button:active { opacity: 0.76; }
+button:enabled:hover, .button:hover { opacity: 0.88; }
+button:enabled:active, .button:active { opacity: 0.76; }
 button:disabled { opacity: 0.55; cursor: default; }
 
 button.quiet, .button.quiet {
@@ -113,7 +113,7 @@ button.quiet, .button.quiet {
   background: var(--field);
   box-shadow: inset 0 0 0 1px var(--field-rim);
 }
-button.quiet:hover, .button.quiet:hover { opacity: 1; background: rgb(var(--on) / 0.1); }
+button.quiet:enabled:hover, .button.quiet:hover { opacity: 1; background: rgb(var(--on) / 0.1); }
 
 /* Google's G beside its words, at Google's size for the mark. */
 .google svg { flex: none; width: 18px; height: 18px; margin-right: 10px; }
@@ -128,6 +128,6 @@ button.link {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-button.link:hover { opacity: 1; color: rgb(var(--on) / 0.94); background: none; }
+button.link:enabled:hover { opacity: 1; color: rgb(var(--on) / 0.94); background: none; }
 
 :focus-visible { outline: 2px solid rgb(var(--on) / 0.7); outline-offset: 2px; }
